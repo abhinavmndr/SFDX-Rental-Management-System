@@ -1,0 +1,41 @@
+<template>
+    <lightning-card>
+        <template if:true={rental}>
+            <div class="slds-p-around_medium">
+                <p class="slds-text-heading_medium slds-m-bottom_medium  " ><strong>Room in :</strong> {rental.address}, {rental.state}</p>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium slds-box slds-box_shadow">
+                   <div class="slds-scrollable_x" style="max-width: 100%; white-space: nowrap;">
+    <img src={rental.firstPhotoUrl} 
+         alt="Rental Photo" 
+         style="width:300px; height:200px; object-fit:cover; border-radius: 0.25rem; display:inline-block; margin-right:0.5rem;" />
+
+    <img src={rental.secondPhotoUrl} 
+         alt="Rental Photo" 
+         style="width:300px; height:200px; object-fit:cover; border-radius: 0.25rem; display:inline-block; margin-right:0.5rem;" />
+
+    <img src={rental.thirdPhotoUrl} 
+         alt="Rental Photo" 
+         style="width:300px; height:200px; object-fit:cover; border-radius: 0.25rem; display:inline-block; margin-right:0.5rem;" />
+
+    <img src={rental.fourthPhotoUrl} 
+         alt="Rental Photo" 
+         style="width:300px; height:200px; object-fit:cover; border-radius: 0.25rem; display:inline-block; margin-right:0.5rem;" />
+</div>
+
+                </div>   
+                <div class="slds-divider slds-m-top_medium slds-m-bottom_medium"></div>                                       
+                <p class="slds-text-heading_small"><strong>Address:</strong> {rental.address}</p>
+                <p class="slds-text-heading_small"><strong>State:</strong> {rental.state}</p>
+                <p class="slds-text-heading_small"><strong>Zip:</strong> {rental.zip}</p>
+                <p class="slds-text-heading_small"><strong>Price:</strong> ${rental.price}</p>
+                <p class="slds-text-heading_small"><strong>Beds:</strong> {rental.beds}</p>
+                <p class="slds-text-heading_small"><strong>Baths:</strong> {rental.baths}</p>
+                <p class="slds-text-heading_small"><strong>Availabe At:</strong> {rental.availableAt}</p>
+                <p class="slds-text-heading_small"><strong>Furnished:</strong> {rental.furnished}</p>              
+            </div>
+        </template>
+        <template if:false={rental}>
+            <p>No rental selected.</p>
+        </template>
+    </lightning-card>
+</template>
